@@ -1,0 +1,121 @@
+[
+  {
+    "store": "이마트", "category": "신선식품", "name": "한돈 삼겹살 (100g당)",
+    "unit": "100g", "sale_price": 1280, "original_price": 1980,
+    "branch": "성수점", "valid_date": "2026-05-30",
+    "url": "https://emart.ssg.com", "note": "오늘 신선식품 한정"
+  },
+  {
+    "store": "이마트", "category": "과일", "name": "성주 참외 (1.5kg)",
+    "unit": "1.5kg", "sale_price": 7900, "original_price": 12900,
+    "branch": "성수점", "valid_date": "2026-05-30", "url": "https://emart.ssg.com"
+  },
+  {
+    "store": "이마트", "category": "수산", "name": "노르웨이 생연어 (횟감용)",
+    "unit": "200g", "sale_price": 8910, "original_price": 9900,
+    "branch": "성수점", "valid_date": "2026-05-30", "url": "https://emart.ssg.com"
+  },
+  {
+    "store": "이마트", "category": "가공식품", "name": "신라면 멀티팩 (5개입)",
+    "unit": "5입", "sale_price": 3180, "original_price": 4380,
+    "branch": "성수점", "valid_date": "2026-05-30", "url": "https://emart.ssg.com"
+  },
+
+  {
+    "store": "홈플러스", "category": "신선식품", "name": "1등급 한우 등심 (100g당)",
+    "unit": "100g", "sale_price": 4900, "original_price": 7900,
+    "branch": "강서점", "valid_date": "2026-05-30",
+    "url": "https://www.homeplus.co.kr", "note": "마이홈플러스 회원가"
+  },
+  {
+    "store": "홈플러스", "category": "채소", "name": "친환경 깐마늘 (1kg)",
+    "unit": "1kg", "sale_price": 6990, "original_price": 9990,
+    "branch": "강서점", "valid_date": "2026-05-30", "url": "https://www.homeplus.co.kr"
+  },
+  {
+    "store": "홈플러스", "category": "음료", "name": "코카콜라 (1.8L x 2)",
+    "unit": "1.8L x2", "sale_price": 3980, "original_price": 5980,
+    "branch": "강서점", "valid_date": "2026-05-30", "url": "https://www.homeplus.co.kr"
+  },
+  {
+    "store": "홈플러스", "category": "생활용품", "name": "크리넥스 3겹 화장지 (30롤)",
+    "unit": "30롤", "sale_price": 12900, "original_price": 18900,
+    "branch": "강서점", "valid_date": "2026-05-30", "url": "https://www.homeplus.co.kr"
+  },
+
+  {
+    "store": "코스트코", "category": "신선식품", "name": "커클랜드 차돌박이 (kg)",
+    "unit": "kg", "sale_price": 19980, "original_price": 25980,
+    "branch": "양재점", "valid_date": "2026-05-30",
+    "url": "https://www.costco.co.kr", "note": "멤버십 할인쿠폰 적용가"
+  },
+  {
+    "store": "코스트코", "category": "베이커리", "name": "디너롤 (36개입)",
+    "unit": "36입", "sale_price": 6490, "original_price": 8990,
+    "branch": "양재점", "valid_date": "2026-05-30", "url": "https://www.costco.co.kr"
+  },
+  {
+    "store": "코스트코", "category": "생활용품", "name": "커클랜드 세탁세제 (5.73L)",
+    "unit": "5.73L", "sale_price": 18900, "original_price": 23900,
+    "branch": "양재점", "valid_date": "2026-05-30", "url": "https://www.costco.co.kr"
+  },
+
+  {
+    "store": "이마트 트레이더스", "category": "가공식품", "name": "대용량 냉동 만두 (1.4kg)",
+    "unit": "1.4kg", "sale_price": 8980, "original_price": 12980,
+    "branch": "월계점", "valid_date": "2026-05-30", "url": "https://traders.ssg.com"
+  },
+  {
+    "store": "이마트 트레이더스", "category": "주류", "name": "수입맥주 24캔 박스",
+    "unit": "24캔", "sale_price": 25900, "original_price": 32900,
+    "branch": "월계점", "valid_date": "2026-05-30", "url": "https://traders.ssg.com"
+  },
+  {
+    "store": "이마트 트레이더스", "category": "신선식품", "name": "노르웨이 고등어 필렛 (1kg)",
+    "unit": "1kg", "sale_price": 9990, "original_price": 13990,
+    "branch": "월계점", "valid_date": "2026-05-30", "url": "https://traders.ssg.com"
+  },
+
+  {
+    "store": "쿠팡", "category": "생활용품", "name": "코지 3겹 화장지 (30롤)",
+    "unit": "30롤", "sale_price": 8900, "original_price": 19900, "usual_price": 14900,
+    "is_flash_deal": true, "valid_date": "2026-05-30",
+    "url": "https://www.coupang.com", "note": "골드박스 오늘만특가"
+  },
+  {
+    "store": "쿠팡", "category": "가전", "name": "무선 핸디 청소기",
+    "unit": "1대", "sale_price": 39900, "original_price": 89000, "usual_price": 59000,
+    "is_flash_deal": true, "valid_date": "2026-05-30",
+    "url": "https://www.coupang.com", "note": "로켓특가 한정수량"
+  },
+  {
+    "store": "쿠팡", "category": "식품", "name": "곤약젤리 50개입",
+    "unit": "50입", "sale_price": 9900, "original_price": 19900, "usual_price": 13900,
+    "is_flash_deal": false, "valid_date": "2026-05-30", "url": "https://www.coupang.com"
+  },
+  {
+    "store": "쿠팡", "category": "식품", "name": "생수 2L 24병 (평소 할인)",
+    "unit": "24병", "sale_price": 9800, "original_price": 12000, "usual_price": 10000,
+    "is_flash_deal": false, "valid_date": "2026-05-30", "url": "https://www.coupang.com",
+    "note": "상시 할인이라 특가 필터에서는 빠짐"
+  },
+
+  {
+    "store": "G마켓", "category": "가전", "name": "스탠드 선풍기 14인치",
+    "unit": "1대", "sale_price": 24900, "original_price": 49000, "usual_price": 35000,
+    "is_flash_deal": true, "valid_date": "2026-05-30",
+    "url": "https://www.gmarket.co.kr", "note": "슈퍼딜 오늘의 특가"
+  },
+  {
+    "store": "G마켓", "category": "식품", "name": "한우 선물세트 1++",
+    "unit": "1.2kg", "sale_price": 89000, "original_price": 159000, "usual_price": 129000,
+    "is_flash_deal": true, "valid_date": "2026-05-30",
+    "url": "https://www.gmarket.co.kr", "note": "스마일클럽 추가할인"
+  },
+  {
+    "store": "G마켓", "category": "패션", "name": "여름 기능성 티셔츠",
+    "unit": "1장", "sale_price": 12900, "original_price": 19900, "usual_price": 14900,
+    "is_flash_deal": false, "valid_date": "2026-05-30", "url": "https://www.gmarket.co.kr",
+    "note": "상시 할인이라 특가 필터에서는 빠짐"
+  }
+]

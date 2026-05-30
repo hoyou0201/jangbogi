@@ -1,0 +1,4 @@
+Flask>=3.0
+# 실제 사이트 수집을 붙일 때 사용 (어댑터 fetch_raw 구현 시)
+# requests>=2.31
+# beautifulsoup4>=4.12

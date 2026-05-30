@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🛒 장보기 · 오늘의 마트 할인</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{# ---- 상품 카드 매크로 (사용 전에 먼저 정의) ---- #}
+{% macro card(it) %}
+  <a class="card {{ 'online' if it.store_type.value == 'online' else 'offline' }}"
+     href="{{ it.url or '#' }}" target="_blank" rel="noopener">
+    <div class="card-head">
+      <span class="store">{{ it.store }}</span>
+      {% if it.branch %}<span class="branch">{{ it.branch }}</span>{% endif %}
+      {% if it.is_flash_deal %}<span class="badge flash">⚡오늘특가</span>{% endif %}
+    </div>
+    <div class="name">{{ it.name }}{% if it.unit %} <small>· {{ it.unit }}</small>{% endif %}</div>
+    <div class="price-row">
+      {% if it.original_price %}<span class="orig">{{ "{:,}".format(it.original_price) }}원</span>{% endif %}
+      <span class="sale">{{ "{:,}".format(it.sale_price) }}원</span>
+      {% if it.discount_rate %}<span class="rate">-{{ it.discount_rate }}%</span>
+      {% elif it.drop_rate %}<span class="rate drop">↓{{ it.drop_rate }}%</span>{% endif %}
+    </div>
+    {% if it.store_type.value == 'online' and it.usual_price %}
+      <div class="usual">평소 {{ "{:,}".format(it.usual_price) }}원 → 확 내림</div>
+    {% endif %}
+    {% if it.note %}<div class="note">{{ it.note }}</div>{% endif %}
+    <span class="cat">{{ it.category }}</span>
+  </a>
+{% endmacro %}
+
+  <header class="topbar">
+    <h1>🛒 장보기</h1>
+    <p class="sub">오프라인 + 온라인 마트의 <b>오늘 할인 품목</b>을 한 곳에서</p>
+  </header>
+
+  <form class="filters" method="get" action="/">
+    <input type="text" name="q" value="{{ filters.keyword }}" placeholder="상품명 검색 (예: 삼겹살)">
+    <select name="store">
+      <option value="">전체 매장</option>
+      {% for s in stores %}
+        <option value="{{ s }}" {{ 'selected' if filters.store == s }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <select name="category">
+      <option value="">전체 분류</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {{ 'selected' if filters.category == c }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <label class="chk">
+      <input type="checkbox" name="all" value="1" {{ 'checked' if show_all_online }}>
+      온라인 전체 보기 (특가 외 포함)
+    </label>
+    <button type="submit">검색</button>
+  </form>
+
+  <p class="count">총 <b>{{ total }}</b>건</p>
+
+  <section>
+    <h2>🏬 오프라인 매장 — 오늘의 할인</h2>
+    {% if offline %}
+      <div class="grid">
+        {% for it in offline %}{{ card(it) }}{% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">조건에 맞는 오프라인 할인이 없어요.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>💻 온라인 매장 — {% if show_all_online %}전체 할인{% else %}오늘 특가 · 급락만{% endif %}</h2>
+    {% if online %}
+      <div class="grid">
+        {% for it in online %}{{ card(it) }}{% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">조건에 맞는 온라인 특가가 없어요.</p>
+    {% endif %}
+  </section>
+
+  <footer>
+    <p>데이터는 시연용 샘플입니다 · 실데이터 연동은 매장별 어댑터에 구현 · <a href="/api/deals">JSON API</a></p>
+  </footer>
+</body>
+</html>
