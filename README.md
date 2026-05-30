@@ -51,45 +51,61 @@ JSON API: `GET /api/deals` (웹앱과 동일한 필터 파라미터 사용)
 2. 평소 시세(`usual_price`) 대비 하락율이 `ONLINE_DROP_THRESHOLD`(기본 25%) 이상이면 → **표시**
 3. 그 외 상시 할인은 숨김 (웹의 "온라인 전체 보기" 체크 또는 CLI `--all`로 해제 가능)
 
-## 실제 데이터로 바꾸기 (중요)
+## 공식 API 연동 (합법적 실데이터)
 
-지금은 **시연용 샘플 데이터**(`jangbogi/data/sample_deals.json`)로 동작합니다.
-이마트·홈플러스·코스트코·쿠팡·G마켓 등은 **공개 할인 API가 없고**, 사이트
-구조가 자주 바뀌며 봇 차단도 있어, "항상 자동으로 완벽히 긁어오는" 것은
-현실적으로 어렵습니다. 그래서 수집을 매장별 어댑터로 분리해 두었습니다.
+무단 크롤링 대신 **공식 API**를 사용합니다. 키가 없으면 자동으로 데모 샘플로
+폴백하므로, 키 없이도 앱은 그대로 돕니다.
 
-실데이터를 붙이려면 각 어댑터의 `fetch_raw()`만 구현하면 됩니다:
+| 매장 | 공식 API | 어댑터 | 상태 |
+|------|----------|--------|------|
+| 쿠팡 | 쿠팡 파트너스 Open API (골드박스=오늘의특가) | `adapters/coupang.py` | ✅ 키 필요 |
+| 네이버쇼핑 | 네이버 검색 API(쇼핑) — 가격검색 | `adapters/naver.py` | ✅ 키 필요 |
+| 11번가 | 11번가 오픈 API (상품검색) | `adapters/elevenst.py` | ✅ 키 필요 |
+| G마켓 | 공개 상품 API 없음(제휴 피드 필요) | `adapters/online.py` | ⚠️ 샘플 |
+| 이마트·홈플러스·코스트코·트레이더스 | 공개 API 없음 | `adapters/offline.py` | ⚠️ 샘플/수동 |
 
-```python
-# jangbogi/adapters/offline.py
-class EmartAdapter(StoreAdapter):
-    store_name = "이마트"
-    store_type = StoreType.OFFLINE
+### API 키 설정
 
-    def fetch_raw(self) -> list[dict]:
-        # 예: requests/BeautifulSoup 또는 Playwright로 행사 페이지 파싱
-        # 반환 형식은 sample_deals.json의 한 항목과 동일한 dict 리스트
-        ...
+```bash
+cp .env.example .env   # 그리고 값 채우기
 ```
 
-반환 dict 필드는 `jangbogi/data/sample_deals.json`을 그대로 따르면 됩니다.
+- 네이버: https://developers.naver.com/apps (애플리케이션 등록 → '검색' 사용)
+- 쿠팡 파트너스: https://partners.coupang.com (Open API 키)
+- 11번가: https://openapi.11st.co.kr
 
-> 참고: 실제 수집 시 각 사이트의 robots.txt와 이용약관을 확인하고,
-> 요청 빈도를 적절히 제한하세요.
+키를 채우면:
+- **쿠팡** = 골드박스(오늘의 특가)가 `⚡오늘특가`로 자동 표시, 검색어 입력 시 상품 검색
+- **네이버/11번가** = 검색어(또는 `WATCH_KEYWORDS`)로 최저가/할인 상품을 가져옴
+
+> 쿠팡 파트너스 골드박스가 사용자가 원한 "오늘 갑자기 싸진 특가" 피드에 해당합니다.
+
+### 오프라인 매장은?
+
+이마트·홈플러스·코스트코·트레이더스는 공개 API가 없습니다. 무단 크롤링은
+이용약관·저작권(DB권)·부정경쟁방지법 등 리스크가 있어 권장하지 않습니다.
+대신 **직접 매장에서 확인한 가격을 수동 입력**하는 방식이 합법적이고 안전합니다
+(가격은 '사실'이라 저작권 대상이 아님 — 단, 전단 이미지/로고 복제는 금지).
+각 어댑터의 `fetch_raw()`를 구현하거나 `sample_deals.json`을 채우면 됩니다.
 
 ## 프로젝트 구조
 
 ```
 app.py                         # Flask 웹앱
 cli.py                         # 터미널용 CLI
+.env.example                   # 공식 API 키 설정 예시
 jangbogi/
+  config.py                    # 공식 API 키/설정 (.env 로드)
   models.py                    # DealItem 등 공통 모델
   aggregator.py                # 수집 + 필터/정렬 (온라인 특가 규칙)
   adapters/
     base.py                    # StoreAdapter 뼈대
-    offline.py                 # 이마트/홈플러스/코스트코/트레이더스
-    online.py                  # 쿠팡/G마켓
-  data/sample_deals.json       # 시연용 샘플 데이터
+    offline.py                 # 이마트/홈플러스/코스트코/트레이더스 (샘플)
+    online.py                  # G마켓 (샘플, 공식 API 없음)
+    coupang.py                 # 쿠팡 파트너스 Open API
+    naver.py                   # 네이버 검색API(쇼핑)
+    elevenst.py                # 11번가 오픈API
+  data/sample_deals.json       # 데모/폴백 샘플 데이터
 templates/index.html
 static/style.css
 ```

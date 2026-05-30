@@ -41,6 +41,8 @@ class DealItem:
     is_flash_deal: bool = False      # 오늘만/타임특가 같은 한정 특가
     usual_price: Optional[int] = None  # 최근 평소 시세 (온라인 급락 판단용)
     note: str = ""                   # 비고 (예: "1인 2개 한정")
+    always_show: bool = False        # 검색 결과 등 '특가 필터'를 우회해 항상 노출
+    source: str = ""                 # 데이터 출처 (예: "쿠팡 파트너스 API")
 
     # ---- 계산 프로퍼티 -------------------------------------------------
 
@@ -79,4 +81,5 @@ class DealItem:
             "thumbnail": self.thumbnail,
             "valid_date": self.valid_date.isoformat() if self.valid_date else None,
             "note": self.note,
+            "source": self.source,
         }

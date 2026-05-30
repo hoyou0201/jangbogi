@@ -10,6 +10,7 @@ from flask import Flask, jsonify, render_template, request
 
 from jangbogi.aggregator import (
     Filters,
+    FetchContext,
     apply_filters,
     collect_all,
     list_categories,
@@ -34,8 +35,8 @@ def _read_filters() -> Filters:
 
 @app.route("/")
 def index():
-    all_items = collect_all()
     filters = _read_filters()
+    all_items = collect_all(FetchContext(keyword=filters.keyword))
     items = apply_filters(all_items, filters)
 
     offline = [it for it in items if it.store_type == StoreType.OFFLINE]
@@ -56,7 +57,10 @@ def index():
 @app.route("/api/deals")
 def api_deals():
     """JSON API. 같은 필터 파라미터를 그대로 받는다."""
-    items = apply_filters(collect_all(), _read_filters())
+    filters = _read_filters()
+    items = apply_filters(
+        collect_all(FetchContext(keyword=filters.keyword)), filters
+    )
     return jsonify({"count": len(items), "deals": [it.to_dict() for it in items]})
 
 

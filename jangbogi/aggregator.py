@@ -30,7 +30,14 @@ class Filters:
     online_specials_only: bool = True  # 온라인은 특가만 (기본 켜짐)
 
 
-def collect_all() -> List[DealItem]:
+@dataclass
+class FetchContext:
+    """어댑터 수집 시 전달되는 호출 맥락. 공식 API 어댑터가 검색에 사용한다."""
+
+    keyword: str = ""
+
+
+def collect_all(context: Optional[FetchContext] = None) -> List[DealItem]:
     """등록된 모든 어댑터에서 할인 품목을 수집한다.
 
     한 매장 수집이 실패해도 나머지는 계속되도록 매장별로 예외를 격리한다.
@@ -39,15 +46,15 @@ def collect_all() -> List[DealItem]:
     for adapter_cls in ALL_ADAPTERS:
         adapter = adapter_cls()
         try:
-            items.extend(adapter.fetch())
+            items.extend(adapter.fetch(context))
         except Exception as exc:  # 한 매장 장애가 전체를 막지 않도록
             print(f"[warn] {adapter.store_name} 수집 실패: {exc}")
     return items
 
 
 def _is_online_special(item: DealItem) -> bool:
-    """온라인 품목 중 '오늘 특가/급락'만 통과시킨다."""
-    if item.is_flash_deal:
+    """온라인 품목 중 '오늘 특가/급락' 또는 검색결과만 통과시킨다."""
+    if item.always_show or item.is_flash_deal:
         return True
     drop = item.drop_rate
     return drop is not None and drop >= ONLINE_DROP_THRESHOLD
@@ -85,8 +92,9 @@ def apply_filters(items: List[DealItem], f: Filters) -> List[DealItem]:
 
 def search(filters: Optional[Filters] = None) -> List[DealItem]:
     """수집 + 필터를 한 번에. 화면/CLI에서 이 함수만 부르면 된다."""
-    items = collect_all()
-    return apply_filters(items, filters or Filters())
+    filters = filters or Filters()
+    items = collect_all(FetchContext(keyword=filters.keyword))
+    return apply_filters(items, filters)
 
 
 def list_categories(items: List[DealItem]) -> List[str]:

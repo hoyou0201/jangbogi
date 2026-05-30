@@ -46,12 +46,20 @@ class StoreAdapter:
         """
         return [d for d in _load_sample() if d.get("store") == self.store_name]
 
-    def fetch(self) -> List[DealItem]:
-        """원시 데이터를 공통 `DealItem` 리스트로 변환한다."""
-        items: List[DealItem] = []
-        for raw in self.fetch_raw():
-            items.append(self._to_item(raw))
-        return items
+    def fetch(self, context=None) -> List[DealItem]:
+        """원시 데이터를 공통 `DealItem` 리스트로 변환한다.
+
+        `context`는 검색어 등 호출 맥락(FetchContext). 샘플 어댑터는 무시하지만,
+        공식 API 어댑터는 검색어 기반으로 조회할 때 사용한다.
+        """
+        return self.sample_items()
+
+    def sample_items(self) -> List[DealItem]:
+        """샘플 JSON에서 자기 매장 몫을 DealItem으로 돌려준다.
+
+        공식 API 어댑터가 '키가 없을 때의 데모 폴백'으로도 재사용한다.
+        """
+        return [self._to_item(raw) for raw in self.fetch_raw()]
 
     # ---- 내부 변환 -----------------------------------------------------
 

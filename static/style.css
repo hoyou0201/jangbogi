@@ -79,6 +79,10 @@ section h2 { font-size: 18px; margin: 18px 0 12px; }
   display: inline-block; margin-top: 10px; font-size: 11px; color: var(--muted);
   background: #f1f3f5; padding: 2px 8px; border-radius: 999px;
 }
+.src {
+  display: inline-block; margin-top: 10px; margin-left: 4px; font-size: 11px;
+  color: #2e7d32; background: #e8f5e9; padding: 2px 8px; border-radius: 999px;
+}
 
 footer { padding: 20px; color: var(--muted); font-size: 12px; text-align: center; }
 footer a { color: #2e7d32; }
